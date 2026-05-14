@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Outfit", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Brand Colors */
+  --color-brand-600: #8B5CF6; /* Slightly more vibrant violet */
+  --color-brand-500: #A78BFA;
+  --color-brand-400: #C4B5FD;
+  --color-brand-glow: rgba(139, 92, 246, 0.4);
+
+  /* Semantic Layout Improvements */
+  --color-bg-base: #FFFFFF;
+  --color-bg-subtle: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-text-main: #0F172A;
+  --color-text-muted: #64748B;
+  --color-border-main: #CBD5E1;
+
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+  --radius-40: 40px;
+  --radius-48: 48px;
+  --radius-64: 64px;
+  --radius-full: 999px;
+
+  --shadow-glow: 0 0 40px -10px var(--color-brand-glow);
+  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 20px 60px -15px rgba(15, 23, 42, 0.12);
+}
+
+@layer base {
+  :root {
+    --color-bg-base: #FFFFFF;
+    --color-bg-subtle: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #FFFFFF;
+    --color-text-main: #0F172A;
+    --color-text-muted: #475569; /* Darker for better accessibility */
+    --color-border-main: #E2E8F0;
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-bg-base: #02040A; /* Deeper black-slate */
+    --color-bg-subtle: #0B0E14;
+    --color-surface: #0B0E14;
+    --color-surface-elevated: #161B22;
+    --color-text-main: #F0F6FC;
+    --color-text-muted: #8B949E;
+    --color-border-main: #21262D;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply font-sans antialiased bg-bg-base text-text-main transition-colors duration-500 selection:bg-brand-600/20;
+  }
+}
+
+/* Custom Display Typography - Brutalist Influence */
+.text-hero {
+  @apply font-heading text-6xl md:text-8xl lg:text-9xl font-extrabold leading-[0.9] tracking-[-0.05em];
+}
+
+.text-h1 {
+  @apply font-heading text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-[1.05];
+}
+
+.text-h2 {
+  @apply font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-[1.1];
+}
+
+.text-h3 {
+  @apply font-heading text-2xl md:text-3xl font-bold tracking-tight;
+}
+
+.text-h4 {
+  @apply font-heading text-xl md:text-2xl font-bold tracking-tight;
+}
+
+.text-technical {
+  @apply font-mono text-[9px] md:text-[10px] lg:text-xs uppercase tracking-[0.25em] font-extrabold opacity-80;
+}
+
+.text-body {
+  @apply text-base md:text-lg leading-relaxed text-text-muted;
+}
+
+.glow-hover {
+  @apply hover:shadow-glow hover:border-brand-600 transition-all duration-300;
+}
